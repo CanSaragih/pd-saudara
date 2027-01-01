@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Mode is the explicit default for PD Saudara (Dark Mode via toggle) */
+  color-scheme: light;
+
+  /* Core Surfaces & Neutrals (Pure crisp white + light drafting paper) */
+  --bg-canvas: light-dark(#ffffff, #0c1511);
+  --bg-paper: light-dark(#f7f8f5, #111c17);
+  --bg-surface: light-dark(#ffffff, #14201b);
+  --bg-surface-alt: light-dark(#eceee9, #1c2b24);
+
+  /* Ink & Borders (All verified WCAG 2.1 AA / AAA) */
+  --ink-primary: light-dark(#0d1914, #f3f5f1);
+  --ink-secondary: light-dark(#3a4640, #b8c2bc);
+  --ink-muted: light-dark(#525e58, #919f98);
+  --ink-muted-surface: light-dark(#49554f, #95a39c);
+  --border-hairline: light-dark(#d4dbd7, #273830);
+  --border-strong: light-dark(#0d1914, #e4ebe7);
+  --border-control: light-dark(#68736d, #64756d);
+
+  /* Primary Action & Single Deliberate Accent (Forged Burnt Orange) */
+  --pill-bg: light-dark(#0d1914, #f3f5f1);
+  --pill-ink: light-dark(#ffffff, #0c1511);
+  --accent: light-dark(#bd4312, #f06a2b);
+  --accent-ink: light-dark(#ffffff, #0c1511);
+  --accent-marker: light-dark(rgba(232, 108, 44, 0.34), rgba(240, 106, 43, 0.42));
+
+  /* Fixed Deep Pine-Steel Dark Contrast Band (Cuplikan Harga & Wireframe Footer) */
+  --band-dark-bg: #0d1d17;
+  --band-dark-surface: #142820;
+  --band-dark-surface-alt: #1b342a;
+  --band-dark-ink: #f4f7f5;
+  --band-dark-secondary: #cfd9d4;
+  --band-dark-muted: #a6b5ae;
+  --band-dark-border: #274035;
+  --band-dark-accent: #f06a2b;
+  --band-dark-accent-ink: #0d1d17;
+
+  /* Drafting Blueprint Grid Line */
+  --grid-line: light-dark(rgba(13, 25, 20, 0.055), rgba(243, 245, 241, 0.055));
+  --hatch-light: light-dark(rgba(13, 25, 20, 0.16), rgba(243, 245, 241, 0.18));
+
+  /* Typography */
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+
+  /* Full-width Edge-to-Edge Layout (NO max-w-7xl cap) */
+  --nav-height: 64px;
+  --shell-pad: clamp(16px, 2.6vw, 44px);
+  --section-gap: clamp(3.75rem, 8vh, 6.5rem);
+
+  /* Sharp Architectural Radii (Video 2 & Video 4 DNA: zero SaaS pill bloat) */
+  --radius-card: 2px;
+  --radius-control: 2px;
+
+  /* Elevation Dose Cap (only modal/drawer) */
+  --shadow-floating: 0 18px 40px -16px rgba(10, 20, 16, 0.36);
+
+  /* Motion Timing */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    scroll-padding-top: calc(var(--nav-height) + 20px);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100svh;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  /* Accessible interaction affordances (R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast visible focus indicator in both themes (R-32) */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Single razor-sharp focus ring on form fields (no double border + outline) */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="combobox"]:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  /* Prevent iOS Safari input auto-zoom (R-03) */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--dur-fast) var(--ease-architectural);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-width container utility (edge-to-edge, NO max-w-7xl cap) */
+.site-shell {
+  width: 100%;
+  padding-inline: var(--shell-pad);
+}
+
+/* Subtle engineering drafting-paper grid (Video 2 & Video 4 motif) */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Dark contrast diagonal pinstripe canvas (Video 4 f09 motif) */
+.dark-diagonal-bg {
+  background-color: var(--band-dark-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+}
+
+/* Chamfered 45-degree steel plate cut (Video 3 & Video 4 motif) */
+.chamfer-btn {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.chamfer-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* Crisp black-orange industrial hazard stripe (Video 4 top & divider motif) */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #0d1914 0px,
+    #0d1914 6px,
+    #e86524 6px,
+    #e86524 12px
+  );
+}
+
+/* Diagonal fine hatch pattern for editorial corner tags & button separators (Video 2 & 4) */
+.diag-hatch-fine {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch-light) 0px,
+    var(--hatch-light) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.diag-hatch-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.24) 0px,
+    rgba(255, 255, 255, 0.24) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+}
+
+/* Hand-drawn marker underline accent on key hero/footer punchword (Video 4 motif) */
+.marker-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.marker-underline::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -4px;
+  bottom: 0.04em;
+  height: 0.22em;
+  background-color: var(--accent-marker);
+  transform: rotate(-1.2deg);
+  z-index: -1;
+}
+
+/* Masked editorial line container for modern clip-reveal typography */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+/* Smooth directional underline hover for navbar menu links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms var(--ease-architectural);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
+.nav-link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* View Transition rules for smooth circular animated theme toggler */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Smooth 5-second auto-advance fill bar inside hero strip caption */
+@keyframes heroStripFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-strip-progress {
+  transform-origin: left center;
+  animation: heroStripFill 5000ms linear forwards;
+}
+
+.hero-strip-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Vertical edge label inside photo strips (Video 4 hero) */
+.vertical-steel-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Reduced motion hard safety (R-39 & Modern Web Guidance) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
