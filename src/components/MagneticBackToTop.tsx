@@ -56,6 +56,7 @@ export function MagneticBackToTop({
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
     if (!outerRef.current || !xToRef.current || !yToRef.current) return;
     const rect = outerRef.current.getBoundingClientRect();
     const relX = e.clientX - (rect.left + rect.width / 2);
@@ -133,7 +134,7 @@ export function MagneticBackToTop({
           aria-label={ariaLabel}
           title={ariaLabel}
           onClick={() => scrollToSection("#gerbang")}
-          className="group inline-flex min-h-[48px] min-w-[48px] items-center justify-center"
+          className="group inline-flex min-h-[48px] min-w-[48px] items-center justify-center active:scale-95"
         >
           {content}
         </button>
@@ -142,7 +143,7 @@ export function MagneticBackToTop({
           href="/"
           aria-label={ariaLabel}
           title={ariaLabel}
-          className="group inline-flex min-h-[48px] min-w-[48px] items-center justify-center"
+          className="group inline-flex min-h-[48px] min-w-[48px] items-center justify-center active:scale-95"
         >
           {content}
         </Link>
@@ -186,7 +187,7 @@ export function FloatingMagneticBackToTop() {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed bottom-5 right-5 z-40 transition-all duration-300 ease-[var(--ease-architectural)] ${
+      className={`fixed bottom-5 right-5 z-40 hidden transition-all duration-300 ease-[var(--ease-architectural)] md:block ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

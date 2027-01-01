@@ -92,28 +92,28 @@ export function SteelFactsPanoramaSection() {
       id="standar"
       ref={sectionRef}
       aria-label="Standar ukuran besi dan ringkasan katalog"
-      className="bg-[var(--bg-canvas)] pt-12 sm:pt-16"
+      className="bg-[var(--bg-canvas)] pt-8 sm:pt-12 lg:pt-16"
     >
-      <div className="site-shell pb-12 sm:pb-14">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+      <div className="site-shell pb-8 sm:pb-12 lg:pb-14">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {/* Card 1: 12 meter steel standard */}
           <article
             data-fact-card=""
-            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6"
           >
             <span
               aria-hidden="true"
               className="absolute right-0 top-0 h-5 w-5 border-b border-l border-[var(--border-hairline)] bg-[var(--bg-paper)]"
             />
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-3.5 sm:gap-4">
               <p
                 data-count-target="12"
                 data-count-suffix="m"
-                className="tabular-nums font-[family-name:var(--font-display)] text-[clamp(2.5rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
+                className="tabular-nums shrink-0 font-[family-name:var(--font-display)] text-[clamp(2.1rem,6vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
               >
                 12m
               </p>
-              <p className="pt-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              <p className="min-w-0 pt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:pt-1 sm:text-sm">
                 panjang standar pabrik untuk besi beton SNI, WF, dan H-Beam
               </p>
             </div>
@@ -122,7 +122,7 @@ export function SteelFactsPanoramaSection() {
               viewBox="0 0 320 72"
               fill="none"
               aria-hidden="true"
-              className="mt-6 h-auto w-full text-[var(--ink-primary)]"
+              className="mt-4 h-auto w-full text-[var(--ink-primary)] sm:mt-6"
             >
               <line data-fact-draw="" x1="14" y1="26" x2="306" y2="26" stroke="var(--accent)" strokeWidth="3.2" />
               <path data-fact-draw="" d="M14 12 V42 M160 16 V38 M306 12 V42" stroke="currentColor" strokeWidth="1.4" />
@@ -162,21 +162,21 @@ export function SteelFactsPanoramaSection() {
           {/* Card 2: Exact live catalog tables & products */}
           <article
             data-fact-card=""
-            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-6"
           >
             <span
               aria-hidden="true"
               className="absolute right-0 top-0 h-5 w-5 border-b border-l border-[var(--border-hairline)] bg-[var(--bg-paper)]"
             />
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-3.5 sm:gap-4">
               <p
                 data-count-target={String(PRICELIST_TABLES.length)}
                 data-count-suffix=""
-                className="tabular-nums font-[family-name:var(--font-display)] text-[clamp(2.5rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
+                className="tabular-nums shrink-0 font-[family-name:var(--font-display)] text-[clamp(2.1rem,6vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
               >
                 {PRICELIST_TABLES.length}
               </p>
-              <p className="pt-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              <p className="min-w-0 pt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:pt-1 sm:text-sm">
                 tabel kategori, {TOTAL_PRICELIST_ITEMS} item besi dan baja di daftar
                 harga
               </p>
@@ -186,7 +186,7 @@ export function SteelFactsPanoramaSection() {
               viewBox="0 0 320 72"
               fill="none"
               aria-hidden="true"
-              className="mt-6 h-auto w-full text-[var(--ink-primary)]"
+              className="mt-4 h-auto w-full text-[var(--ink-primary)] sm:mt-6"
             >
               {Array.from({ length: 14 }).map((_, i) => (
                 <rect
@@ -213,24 +213,24 @@ export function SteelFactsPanoramaSection() {
             </svg>
           </article>
 
-          {/* Card 3: 6 meter secondary steel standard */}
+          {/* Card 3: 6 meter secondary steel standard (spans 2 cols cleanly on tablet sm..md) */}
           <article
             data-fact-card=""
-            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+            className="relative border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:col-span-2 sm:p-6 lg:col-span-1"
           >
             <span
               aria-hidden="true"
               className="absolute right-0 top-0 h-5 w-5 border-b border-l border-[var(--border-hairline)] bg-[var(--bg-paper)]"
             />
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-3.5 sm:gap-4">
               <p
                 data-count-target="6"
                 data-count-suffix="m"
-                className="tabular-nums font-[family-name:var(--font-display)] text-[clamp(2.5rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
+                className="tabular-nums shrink-0 font-[family-name:var(--font-display)] text-[clamp(2.1rem,6vw,3.4rem)] font-extrabold leading-none tracking-[-0.05em] text-[var(--ink-primary)]"
               >
                 6m
               </p>
-              <p className="pt-1 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              <p className="min-w-0 pt-0.5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:pt-1 sm:text-sm">
                 panjang standar kanal UNP, CNP, besi siku, pipa, dan hollow
               </p>
             </div>
@@ -239,7 +239,7 @@ export function SteelFactsPanoramaSection() {
               viewBox="0 0 320 72"
               fill="none"
               aria-hidden="true"
-              className="mt-6 h-auto w-full text-[var(--ink-primary)]"
+              className="mt-4 h-auto w-full text-[var(--ink-primary)] sm:mt-6 sm:max-w-[420px] lg:max-w-none"
             >
               <path data-fact-draw="" d="M26 12 H54 V20 H34 V38 H54 V46 H26 Z" stroke="currentColor" strokeWidth="1.4" />
               <path data-fact-draw="" d="M98 12 H108 V38 H134 V46 H98 Z" stroke="currentColor" strokeWidth="1.4" />

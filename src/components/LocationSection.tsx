@@ -227,10 +227,10 @@ export function LocationSection() {
       className="blueprint-grid scroll-mt-[84px] border-b border-[var(--border-hairline)] py-[var(--section-gap)]"
     >
       <div className="site-shell">
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:mb-8 md:mb-10 md:flex-row md:items-end md:gap-4">
           <h2
             id="heading-lokasi"
-            className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
           >
             <span className="line-mask">
               <span data-loc-line="" className="block">
@@ -249,7 +249,7 @@ export function LocationSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-stretch gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)]">
@@ -257,26 +257,28 @@ export function LocationSection() {
                 <span>{STORE_INFO.name} · Bandung</span>
               </p>
 
-              <address className="mt-2.5 not-italic font-[family-name:var(--font-display)] text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
+              <address className="mt-2.5 not-italic font-[family-name:var(--font-display)] text-base font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-xl">
                 {STORE_INFO.address}
               </address>
 
-              <dl className="mt-6 text-sm">
+              <dl className="mt-5 text-sm sm:mt-6">
                 {[
                   { label: "Jam buka", value: STORE_INFO.hoursPlaceholder },
                   { label: "WhatsApp", value: STORE_INFO.whatsappPlaceholder },
                   { label: "Email", value: STORE_INFO.emailPlaceholder },
                   { label: "Layanan di toko", value: "Cek fisik SNI & atur armada" },
                 ].map((row) => (
-                  <div key={row.label} className="relative py-3.5">
+                  <div key={row.label} className="relative py-3 sm:py-3.5">
                     <span
                       data-loc-rule=""
                       aria-hidden="true"
                       className="absolute inset-x-0 top-0 h-[1px] bg-[var(--border-hairline)]"
                     />
-                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-                      <dt className="text-[var(--ink-muted)]">{row.label}</dt>
-                      <dd className="font-semibold text-[var(--ink-primary)]">
+                    <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-center sm:gap-3">
+                      <dt className="shrink-0 text-xs text-[var(--ink-muted)] sm:text-sm">
+                        {row.label}
+                      </dt>
+                      <dd className="min-w-0 break-words font-semibold text-[var(--ink-primary)] sm:text-right">
                         {row.value}
                       </dd>
                     </div>
@@ -291,14 +293,14 @@ export function LocationSection() {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="group inline-flex min-h-[48px] items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98]"
+                  className="group inline-flex min-h-[48px] w-full items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98] sm:w-auto"
                 >
-                  <span className="chamfer-btn inline-flex items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
-                    <span className="inline-flex items-center gap-2 px-4 sm:px-5">
+                  <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)] sm:w-auto">
+                    <span className="flex flex-1 items-center justify-center gap-2 px-4 sm:flex-none sm:px-5">
                       {copyState === "copied" ? (
                         <>
                           <CheckIcon className="h-4 w-4 shrink-0" />
@@ -311,8 +313,8 @@ export function LocationSection() {
                         </>
                       )}
                     </span>
-                    <span aria-hidden="true" className="diag-hatch-dark w-3" />
-                    <span className="inline-flex items-center justify-center bg-[var(--accent)] px-3 text-[var(--accent-ink)]">
+                    <span aria-hidden="true" className="diag-hatch-dark w-3 shrink-0" />
+                    <span className="inline-flex w-11 shrink-0 items-center justify-center bg-[var(--accent)] px-3 text-[var(--accent-ink)] sm:w-auto">
                       <ArrowRightIcon className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" />
                     </span>
                   </span>
@@ -322,13 +324,13 @@ export function LocationSection() {
                   href={STORE_INFO.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-stretch border border-[var(--border-control)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)]"
+                  className="inline-flex min-h-[48px] w-full items-stretch border border-[var(--border-control)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)] active:scale-[0.98] sm:w-auto"
                 >
-                  <span className="inline-flex items-center px-4">
+                  <span className="flex flex-1 items-center justify-center px-4 sm:flex-none">
                     Buka Google Maps
                   </span>
-                  <span aria-hidden="true" className="diag-hatch-fine w-4 border-l border-[var(--border-hairline)]" />
-                  <span className="inline-flex items-center justify-center px-3">
+                  <span aria-hidden="true" className="diag-hatch-fine w-4 shrink-0 border-l border-[var(--border-hairline)]" />
+                  <span className="inline-flex w-11 shrink-0 items-center justify-center px-3 sm:w-auto">
                     <ArrowRightIcon className="h-4 w-4 shrink-0" />
                   </span>
                 </a>
@@ -343,20 +345,20 @@ export function LocationSection() {
             </div>
           </div>
 
-          <div className="relative flex min-h-[360px] flex-col overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:col-span-7">
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-paper)] px-4 py-2.5 text-xs">
-              <span className="font-semibold text-[var(--ink-primary)]">
+          <div className="relative flex flex-col overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] lg:col-span-7 lg:min-h-[380px]">
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-paper)] px-3.5 py-2 text-xs sm:px-4 sm:py-2.5">
+              <span className="min-w-0 truncate font-semibold text-[var(--ink-primary)]">
                 {showLiveMap
                   ? "Google Maps Interaktif · Sukajadi"
-                  : "Sketsa Akses Blok · No. 43 Sukajadi"}
+                  : "Sketsa Akses Blok · No. 43"}
               </span>
               <button
                 type="button"
                 aria-pressed={showLiveMap}
                 onClick={() => setShowLiveMap((prev) => !prev)}
-                className="inline-flex min-h-[44px] items-center border border-[var(--border-control)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)]"
+                className="inline-flex min-h-[44px] shrink-0 items-center border border-[var(--border-control)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)] active:scale-[0.97] sm:px-3.5"
               >
-                {showLiveMap ? "Lihat sketsa blok" : "Buka peta interaktif"}
+                {showLiveMap ? "Sketsa blok" : "Peta interaktif"}
               </button>
             </div>
 
@@ -369,13 +371,15 @@ export function LocationSection() {
                   height={420}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="h-[340px] w-full border-0 sm:h-[390px]"
+                  className="h-[280px] w-full border-0 sm:h-[380px]"
                 />
               ) : (
-                <>
-                  <SukajadiBlueprintMapSvg />
-                  <div className="absolute bottom-0 left-0 flex items-stretch bg-[var(--bg-canvas)]">
-                    <div className="px-4 py-3">
+                <div className="flex h-full flex-col">
+                  <div className="flex-1">
+                    <SukajadiBlueprintMapSvg />
+                  </div>
+                  <div className="flex items-stretch border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] sm:absolute sm:bottom-0 sm:left-0 sm:border-r">
+                    <div className="min-w-0 flex-1 px-4 py-2.5 sm:py-3">
                       <p className="font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--ink-primary)]">
                         {STORE_INFO.name}
                       </p>
@@ -385,7 +389,7 @@ export function LocationSection() {
                     </div>
                     <span aria-hidden="true" className="hazard-stripe w-2 shrink-0" />
                   </div>
-                </>
+                </div>
               )}
             </div>
           </div>

@@ -190,11 +190,11 @@ export function ManifestoSection() {
       aria-label="Cara kerja PD Saudara"
       className="scroll-mt-[84px] border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-[var(--section-gap)]"
     >
-      <div className="site-shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+      <div className="site-shell grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-8 lg:gap-12">
+        <div className="md:col-span-6 lg:col-span-7">
           <p
             ref={wordsContainerRef}
-            className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.1vw,2.85rem)] font-bold leading-[1.2] tracking-[-0.035em] text-[var(--ink-primary)]"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.42rem,4.3vw,2.85rem)] font-bold leading-[1.22] tracking-[-0.035em] text-[var(--ink-primary)]"
           >
             {WORDS.map((word, idx) => (
               <span
@@ -208,21 +208,21 @@ export function ManifestoSection() {
             ))}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-5">
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[var(--border-hairline)] pt-4 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:pt-5">
             <p className="text-xs text-[var(--ink-muted)]">
               {STORE_INFO.name} · {STORE_INFO.shortAddress}
             </p>
             <button
               type="button"
               onClick={() => scrollToSection("#profil")}
-              className="inline-flex min-h-[44px] items-center border border-[var(--border-strong)] bg-transparent px-4 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--pill-bg)] hover:text-[var(--pill-ink)]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center border border-[var(--border-strong)] bg-transparent px-4 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--pill-bg)] hover:text-[var(--pill-ink)] active:scale-[0.98] sm:w-auto"
             >
               Lihat spesifikasi profil utama
             </button>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="md:col-span-6 lg:col-span-5">
           <SteelFrameBlueprintSvg />
         </div>
       </div>

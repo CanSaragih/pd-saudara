@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ORDER_STEPS, type OrderStepItem } from "@/data/catalog";
+import { ChevronLeftIcon, ChevronRightIcon } from "./Icons";
 import { SteelAssembly3D } from "./SteelAssembly3D";
 
 const PART_LABELS: Record<OrderStepItem["focusPart"], string> = {
@@ -126,36 +127,64 @@ export function SteelAssemblyStepsSection() {
     }
   };
 
+  const stepProgress = (activeIndex + 1) / ORDER_STEPS.length;
+
   return (
     <section
       id="alur"
       ref={trackRef}
       aria-labelledby="heading-alur-pesan"
-      className={`scroll-mt-[64px] border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] ${
-        reducedMotion ? "" : "lg:h-[300svh]"
+      className={`scroll-mt-[var(--nav-height)] border-y border-[var(--border-hairline)] bg-[var(--bg-canvas)] ${
+        reducedMotion ? "" : "lg:h-[300dvh]"
       }`}
     >
       <div
         className={
           reducedMotion
             ? "grid grid-cols-1 lg:grid-cols-12"
-            : "grid grid-cols-1 lg:sticky lg:top-[var(--nav-height)] lg:h-[calc(100svh-var(--nav-height))] lg:min-h-[580px] lg:grid-cols-12"
+            : "grid grid-cols-1 lg:sticky lg:top-[var(--nav-height)] lg:h-[calc(100dvh-var(--nav-height))] lg:min-h-[580px] lg:grid-cols-12"
         }
       >
-        {/* LEFT CONTENT: Full-bleed blueprint stage with scroll-driven 3D Steel Assembly */}
+        {/* LEFT CONTENT: Full-bleed blueprint stage with scroll-driven (lg+) / touch-controlled (< lg) 3D Steel Assembly */}
         <div className="blueprint-grid relative flex flex-col justify-between border-b border-[var(--border-hairline)] bg-[var(--bg-paper)] lg:col-span-6 lg:h-full lg:border-b-0 lg:border-r">
-          <div className="flex items-center justify-between gap-3 px-[var(--shell-pad)] pt-5 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="tabular-nums bg-[#0d1d17] px-2.5 py-1 text-[0.68rem] font-bold text-[#f4f7f5]">
+          <div className="flex items-center justify-between gap-2 px-[var(--shell-pad)] pt-4 text-xs sm:pt-5">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="tabular-nums shrink-0 bg-[#0d1d17] px-2.5 py-1 text-[0.68rem] font-bold text-[#f4f7f5]">
                 {PART_CODES[activeStep.focusPart]}
               </span>
-              <span className="font-semibold text-[var(--ink-primary)]">
+              <span className="truncate font-semibold text-[var(--ink-primary)]">
                 {PART_LABELS[activeStep.focusPart]}
               </span>
             </div>
+
+            {/* Mobile & Tablet touch step controls (>= 44px) for direct 3D profile inspection */}
+            <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+              <button
+                type="button"
+                aria-label="Profil baja sebelumnya"
+                onClick={() =>
+                  handleStepClick(
+                    (activeIndex - 1 + ORDER_STEPS.length) % ORDER_STEPS.length
+                  )
+                }
+                className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] active:scale-95"
+              >
+                <ChevronLeftIcon className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Profil baja berikutnya"
+                onClick={() =>
+                  handleStepClick((activeIndex + 1) % ORDER_STEPS.length)
+                }
+                className="inline-flex h-11 w-11 items-center justify-center border border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] active:scale-95"
+              >
+                <ChevronRightIcon className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          <div className="relative h-[340px] flex-1 sm:h-[420px] lg:h-auto">
+          <div className="relative h-[235px] flex-1 sm:h-[290px] lg:h-auto">
             <SteelAssembly3D
               focusPart={activeStep.focusPart}
               scrollProgressRef={scrollProgressRef}
@@ -163,53 +192,62 @@ export function SteelAssemblyStepsSection() {
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 px-[var(--shell-pad)] py-3 text-xs text-[var(--ink-muted)]">
-            <span>Geser halaman untuk memutar &amp; membedah profil baja 3D.</span>
-            <span className="tabular-nums font-bold text-[var(--accent)]">
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/85 px-[var(--shell-pad)] py-2.5 text-xs text-[var(--ink-muted)] sm:py-3">
+            <span className="min-w-0 lg:hidden">
+              Ketuk langkah atau panah untuk memutar profil baja 3D.
+            </span>
+            <span className="hidden min-w-0 lg:inline">
+              Geser halaman untuk memutar &amp; membedah profil baja 3D.
+            </span>
+            <span className="tabular-nums shrink-0 font-bold text-[var(--accent)]">
               0{activeStep.number} / 04
             </span>
           </div>
         </div>
 
         {/* RIGHT CONTENT: Sticky 4 Steps + Clean Horizontal Progress Bar */}
-        <div className="flex flex-col justify-center bg-[var(--bg-canvas)] px-[var(--shell-pad)] py-10 lg:col-span-6 lg:h-full lg:px-12 lg:py-8 xl:px-16">
+        <div className="flex flex-col justify-center bg-[var(--bg-canvas)] px-[var(--shell-pad)] py-7 sm:py-9 lg:col-span-6 lg:h-full lg:px-12 lg:py-8 xl:px-16">
           <div className="flex items-end justify-between gap-4">
             <h2
               id="heading-alur-pesan"
-              className="font-[family-name:var(--font-display)] text-[clamp(1.9rem,3.3vw,2.95rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-[var(--ink-primary)]"
+              className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,3.4vw,2.95rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-[var(--ink-primary)]"
             >
               Empat langkah sampai
               <br />
               besi turun di proyek.
             </h2>
 
-            <div className="hidden shrink-0 flex-col items-end lg:flex">
-              <span className="tabular-nums font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--accent)]">
+            <div className="flex shrink-0 flex-col items-end">
+              <span className="tabular-nums font-[family-name:var(--font-display)] text-xs font-extrabold text-[var(--accent)] sm:text-sm">
                 Langkah 0{activeStep.number} / 04
               </span>
               <span
                 ref={pctLabelRef}
-                className="tabular-nums text-xs text-[var(--ink-muted)]"
+                className="tabular-nums hidden text-xs text-[var(--ink-muted)] lg:inline"
               >
                 0%
               </span>
             </div>
           </div>
 
-          {/* Horizontal Scroll Progress Track */}
+          {/* Horizontal Progress Track: stepped on phone/tablet, continuously scrubbed on desktop */}
           <div
             aria-hidden="true"
-            className="mt-5 hidden h-[4px] w-full bg-[var(--border-hairline)] lg:block"
+            className="mt-4 h-[4px] w-full bg-[var(--border-hairline)] lg:mt-5"
           >
             <div
+              className="h-full w-full origin-left bg-[var(--accent)] transition-transform duration-300 ease-out lg:hidden"
+              style={{ transform: `scaleX(${stepProgress})` }}
+            />
+            <div
               ref={topBarRef}
-              className="h-full w-full origin-left bg-[var(--accent)] will-change-transform"
+              className="hidden h-full w-full origin-left bg-[var(--accent)] will-change-transform lg:block"
               style={{ transform: "scaleX(0)" }}
             />
           </div>
 
-          {/* 4 Interactive Steps with Per-Step Top Progress Fill */}
-          <ol className="mt-6 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] p-0">
+          {/* 4 Interactive Steps: 1-col stack (phone), 2x2 grid (tablet md), vertical sticky rail (desktop lg+) */}
+          <ol className="mt-5 grid grid-cols-1 gap-2.5 p-0 md:grid-cols-2 md:gap-3 lg:mt-6 lg:block lg:divide-y lg:divide-[var(--border-hairline)] lg:border-y lg:border-[var(--border-hairline)]">
             {ORDER_STEPS.map((step, index) => {
               const isSelected = index === activeIndex;
               const isPast = index < activeIndex;
@@ -220,12 +258,12 @@ export function SteelAssemblyStepsSection() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleStepClick(index)}
-                    className={`relative flex w-full items-start gap-4 py-4 text-left transition-all duration-300 lg:gap-5 ${
+                    className={`relative flex h-full w-full items-start gap-3.5 border text-left transition-all duration-300 active:scale-[0.99] lg:gap-5 lg:border-0 lg:py-4 ${
                       isSelected
-                        ? "bg-[var(--bg-paper)] px-3.5 opacity-100"
+                        ? "border-[var(--border-strong)] bg-[var(--bg-paper)] p-3.5 opacity-100 lg:px-3.5"
                         : isPast
-                          ? "px-1.5 opacity-85 hover:bg-[var(--bg-paper)]/60"
-                          : "px-1.5 opacity-60 hover:bg-[var(--bg-paper)]/60 hover:opacity-90"
+                          ? "border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 opacity-90 hover:bg-[var(--bg-paper)]/60 lg:bg-transparent lg:px-1.5"
+                          : "border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3.5 opacity-75 hover:bg-[var(--bg-paper)]/60 hover:opacity-100 lg:bg-transparent lg:px-1.5 lg:opacity-60"
                     }`}
                   >
                     <span
@@ -240,7 +278,10 @@ export function SteelAssemblyStepsSection() {
                         style={
                           reducedMotion
                             ? { transform: isSelected || isPast ? "scaleX(1)" : "scaleX(0)" }
-                            : undefined
+                            : {
+                                transform:
+                                  isSelected || isPast ? "scaleX(1)" : "scaleX(0)",
+                              }
                         }
                       />
                     </span>
@@ -258,7 +299,7 @@ export function SteelAssemblyStepsSection() {
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <span className="block font-[family-name:var(--font-display)] text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[1.08rem]">
+                      <span className="block font-[family-name:var(--font-display)] text-[0.98rem] font-bold tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[1.06rem]">
                         {step.title}
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">

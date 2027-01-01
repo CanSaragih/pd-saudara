@@ -138,9 +138,9 @@ export function SiteFooter({ showBackToTop = true }: { showBackToTop?: boolean }
     >
       <div className="hazard-stripe h-[5px] w-full" aria-hidden="true" />
 
-      <div className="site-shell pb-10 pt-14 sm:pt-16">
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-[#274035] pb-12 lg:flex-row lg:items-end">
-          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.4rem,5.4vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-[#f4f7f5]">
+      <div className="site-shell pb-[calc(var(--bottom-nav-height)+env(safe-area-inset-bottom,0px)+2rem)] pt-10 sm:pt-14 md:pb-10 lg:pt-16">
+        <div className="flex flex-col items-start justify-between gap-5 border-b border-[#274035] pb-8 sm:pb-12 lg:flex-row lg:items-end lg:gap-6">
+          <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,7vw,4.8rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-[#f4f7f5]">
             Besinya sudah siap.
             <br />
             Tinggal <span className="marker-underline">bangun.</span>
@@ -148,102 +148,104 @@ export function SiteFooter({ showBackToTop = true }: { showBackToTop?: boolean }
 
           <Link
             href="/daftar-harga"
-            className="group inline-flex min-h-[48px] shrink-0 items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98]"
+            className="group inline-flex min-h-[48px] w-full shrink-0 items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98] sm:w-auto"
           >
-            <span className="chamfer-btn inline-flex items-stretch overflow-hidden bg-[#f06a2b] text-[#0d1d17]">
-              <span className="inline-flex items-center px-5">
+            <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[#f06a2b] text-[#0d1d17] sm:w-auto">
+              <span className="flex flex-1 items-center justify-center px-5 sm:flex-none">
                 Buka daftar harga ({TOTAL_PRICELIST_ITEMS})
               </span>
-              <span aria-hidden="true" className="diag-hatch-dark w-3.5" />
-              <span className="inline-flex items-center justify-center bg-[#ffffff] px-3.5 text-[#0d1d17]">
+              <span aria-hidden="true" className="diag-hatch-dark w-3.5 shrink-0" />
+              <span className="inline-flex w-12 shrink-0 items-center justify-center bg-[#ffffff] px-3.5 text-[#0d1d17] sm:w-auto">
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" />
               </span>
             </span>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-3">
+        <div className="grid grid-cols-1 items-start gap-8 py-8 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-12">
+          <div className="hidden sm:block lg:col-span-3">
             <MagneticBackToTop
               mode={showBackToTop ? "scroll-top" : "home-link"}
               variant="stamp"
             />
           </div>
 
-          <div className="lg:col-span-3">
-            <p className="text-xs font-semibold text-[#a6b5ae]">Produk</p>
-            <ul className="mt-2 flex list-none flex-col p-0 text-sm">
-              <li>
-                <Link
-                  href="/daftar-harga"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Semua daftar harga ({TOTAL_PRICELIST_ITEMS})
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/daftar-harga?kategori=Besi%20Beton"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Besi Beton SNI
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/daftar-harga?kategori=Baja%20Profil"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  WF, H-Beam, UNP &amp; CNP
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/daftar-harga?kategori=Pipa%2C%20Hollow%20%26%20Plat"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Pipa, Hollow &amp; Plat
-                </Link>
-              </li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 gap-6 sm:contents">
+            <div className="lg:col-span-3">
+              <p className="text-xs font-semibold text-[#a6b5ae]">Produk</p>
+              <ul className="mt-2 flex list-none flex-col p-0 text-sm">
+                <li>
+                  <Link
+                    href="/daftar-harga"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Semua daftar harga ({TOTAL_PRICELIST_ITEMS})
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/daftar-harga?kategori=Besi%20Beton"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Besi Beton SNI
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/daftar-harga?kategori=Baja%20Profil"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    WF, H-Beam, UNP &amp; CNP
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/daftar-harga?kategori=Pipa%2C%20Hollow%20%26%20Plat"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Pipa, Hollow &amp; Plat
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          <div className="lg:col-span-3">
-            <p className="text-xs font-semibold text-[#a6b5ae]">Informasi</p>
-            <ul className="mt-2 flex list-none flex-col p-0 text-sm">
-              <li>
-                <Link
-                  href="/#alur"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Empat langkah pesan
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#aturan"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Aturan kirim &amp; SNI
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#lokasi"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Lokasi toko Sukajadi
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#bantuan"
-                  className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
-                >
-                  Tanya jawab &amp; formulir
-                </Link>
-              </li>
-            </ul>
+            <div className="lg:col-span-3">
+              <p className="text-xs font-semibold text-[#a6b5ae]">Informasi</p>
+              <ul className="mt-2 flex list-none flex-col p-0 text-sm">
+                <li>
+                  <Link
+                    href="/#alur"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Empat langkah pesan
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/#aturan"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Aturan kirim &amp; SNI
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/#lokasi"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Lokasi toko Sukajadi
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/#bantuan"
+                    className="inline-flex min-h-[44px] items-center text-[#cfd9d4] transition-colors hover:text-[#f06a2b]"
+                  >
+                    Tanya jawab &amp; formulir
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-3">
@@ -396,10 +398,10 @@ export function FaqClosingFooter() {
         className="scroll-mt-[84px] bg-[var(--bg-canvas)] py-[var(--section-gap)]"
       >
         <div className="site-shell">
-          <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-7 flex flex-col items-start justify-between gap-3 sm:mb-10 md:flex-row md:items-end md:gap-4">
             <h2
               id="heading-bantuan"
-              className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+              className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
             >
               <span className="line-mask">
                 <span data-faq-line="" className="block">
@@ -409,7 +411,7 @@ export function FaqClosingFooter() {
             </h2>
             <p className="max-w-[34ch] text-sm leading-relaxed text-[var(--ink-secondary)] md:text-right">
               Yang sering ditanyakan sudah dijawab. Sisanya tulis di formulir
-              sebelah kanan.
+              tanya stok.
             </p>
           </div>
 
@@ -434,19 +436,19 @@ export function FaqClosingFooter() {
                       aria-expanded={isOpen}
                       aria-controls={`faq-answer-${faq.id}`}
                       onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-4 py-4 text-left"
+                      className="flex min-h-[60px] w-full items-center justify-between gap-3 px-3.5 py-3.5 text-left transition-colors active:bg-[var(--bg-paper)] sm:min-h-[64px] sm:gap-4 sm:px-4 sm:py-4"
                     >
-                      <span className="flex items-center gap-3.5">
+                      <span className="flex min-w-0 items-center gap-3 sm:gap-3.5">
                         <SteelSketchIcon
                           kind={faq.icon}
                           className="hidden h-8 w-8 shrink-0 text-[var(--ink-primary)] sm:block"
                         />
-                        <span className="font-[family-name:var(--font-display)] text-base font-bold text-[var(--ink-primary)]">
+                        <span className="font-[family-name:var(--font-display)] text-[0.96rem] font-bold leading-snug text-[var(--ink-primary)] sm:text-base">
                           {faq.question}
                         </span>
                       </span>
                       <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-colors ${
+                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-colors ${
                           isOpen
                             ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
                             : "border-[var(--border-control)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
@@ -478,12 +480,12 @@ export function FaqClosingFooter() {
               data-faq-form=""
               className="border border-[var(--border-strong)] bg-[var(--bg-surface)] lg:col-span-6"
             >
-              <div className="bg-[#0d1d17] p-5 text-[#f4f7f5] sm:p-6">
+              <div className="bg-[#0d1d17] p-4 text-[#f4f7f5] sm:p-6">
                 <p className="text-xs font-semibold text-[#a6b5ae]">Saya mau</p>
                 <div
                   role="tablist"
                   aria-label="Pilih keperluan pesan"
-                  className="mt-3 flex flex-wrap gap-2"
+                  className="mobile-scroll-strip mt-3 flex flex-nowrap gap-2 overflow-x-auto pb-0.5 sm:flex-wrap"
                 >
                   {INQUIRY_INTENTS.map((item) => {
                     const selected = intent === item;
@@ -494,7 +496,7 @@ export function FaqClosingFooter() {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setIntent(item)}
-                        className={`min-h-[44px] border px-3.5 text-xs font-bold transition-colors sm:text-sm ${
+                        className={`min-h-[44px] shrink-0 whitespace-nowrap border px-3.5 text-xs font-bold transition-colors active:scale-[0.97] sm:text-sm ${
                           selected
                             ? "border-[#ffffff] bg-[#ffffff] text-[#0d1914]"
                             : "border-[#3c564b] bg-transparent text-[#cfd9d4] hover:border-[#f06a2b] hover:text-[#ffffff]"
@@ -507,7 +509,7 @@ export function FaqClosingFooter() {
                 </div>
               </div>
 
-              <form onSubmit={handleInquirySubmit} noValidate className="space-y-4 p-5 sm:p-6">
+              <form onSubmit={handleInquirySubmit} noValidate className="space-y-4 p-4 sm:p-6">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
@@ -519,6 +521,7 @@ export function FaqClosingFooter() {
                     <input
                       id="faq-inquiry-name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={senderName}
                       onChange={(e) => {
@@ -540,6 +543,7 @@ export function FaqClosingFooter() {
                     <input
                       id="faq-inquiry-area"
                       type="text"
+                      autoComplete="street-address"
                       value={contactOrArea}
                       onChange={(e) => setContactOrArea(e.target.value)}
                       placeholder="Contoh: Pasteur, Bandung"

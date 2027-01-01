@@ -52,7 +52,7 @@ export function SteelSelect({
   useEffect(() => {
     if (!open) return;
 
-    const onPointerDown = (e: MouseEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
@@ -66,10 +66,10 @@ export function SteelSelect({
       }
     };
 
-    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -196,11 +196,8 @@ export function SteelSelect({
                   role="option"
                   aria-selected={isSelected}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    commitSelection(opt);
-                  }}
-                  className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm transition-colors ${
+                  onClick={() => commitSelection(opt)}
+                  className={`flex min-h-[46px] cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-sm transition-colors active:bg-[var(--bg-surface-alt)] ${
                     isSelected
                       ? "bg-[var(--bg-paper)] font-bold text-[var(--ink-primary)]"
                       : isHighlighted

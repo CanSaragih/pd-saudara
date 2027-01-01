@@ -66,10 +66,10 @@ export function SteelShowcaseSection() {
       aria-labelledby="heading-produk-baja"
       className="site-shell scroll-mt-[84px] py-[var(--section-gap)]"
     >
-      <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+      <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:mb-8 md:mb-10 md:flex-row md:items-end md:gap-4">
         <h2
           id="heading-produk-baja"
-          className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+          className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
         >
           <span className="line-mask">
             <span data-produk-line="" className="block">
@@ -78,7 +78,7 @@ export function SteelShowcaseSection() {
           </span>
         </h2>
         <p className="max-w-[34ch] text-sm leading-relaxed text-[var(--ink-secondary)] md:text-right">
-          Empat lini stok utama di gudang kami. Pilih satu strip untuk melihat
+          Empat lini stok utama di gudang kami. Pilih satu kategori untuk melihat
           rinciannya.
         </p>
       </div>
@@ -195,8 +195,68 @@ export function SteelShowcaseSection() {
         </Link>
       </div>
 
-      {/* Mobile & Tablet (< lg): Clean sharp vertical accordion */}
-      <div className="flex flex-col gap-2.5 lg:hidden">
+      {/* Tablet (md to < lg): Dedicated 2x2 architectural card grid (no stretched accordion!) */}
+      <div className="hidden gap-4 md:grid md:grid-cols-2 lg:hidden">
+        {STEEL_SHOWCASE_PANELS.map((panel) => (
+          <article
+            key={panel.id}
+            className="flex flex-col border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+          >
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0d1d17]">
+              <img
+                src={panel.image}
+                alt={panel.imageAlt}
+                width={1344}
+                height={756}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <span className="tabular-nums absolute left-0 top-0 inline-flex h-10 w-10 items-center justify-center bg-[var(--accent)] font-[family-name:var(--font-display)] text-sm font-bold text-[var(--accent-ink)]">
+                {panel.code}
+              </span>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h3 className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-[-0.025em] text-[var(--ink-primary)]">
+                  {panel.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {panel.subtitle}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {panel.specs.map((spec) => (
+                    <span
+                      key={spec.label}
+                      className="tabular-nums border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-primary)]"
+                    >
+                      {spec.label}: {spec.value}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <Link
+                href={`/daftar-harga?kategori=${encodeURIComponent(panel.priceGroup)}`}
+                className="group mt-5 inline-flex min-h-[46px] w-full items-stretch text-sm font-semibold active:scale-[0.98]"
+              >
+                <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
+                  <span className="flex flex-1 items-center px-4">
+                    Lihat harga {panel.shortLabel}
+                  </span>
+                  <span aria-hidden="true" className="diag-hatch-dark w-3 shrink-0" />
+                  <span className="inline-flex w-11 shrink-0 items-center justify-center bg-[var(--accent)] text-[var(--accent-ink)]">
+                    <ArrowRightIcon className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" />
+                  </span>
+                </span>
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Phone (< md): Clean sharp vertical accordion */}
+      <div className="flex flex-col gap-2.5 md:hidden">
         {STEEL_SHOWCASE_PANELS.map((panel) => {
           const isActive = activeId === panel.id;
           return (
@@ -209,9 +269,9 @@ export function SteelShowcaseSection() {
                 aria-expanded={isActive}
                 aria-controls={`steel-mobile-body-${panel.id}`}
                 onClick={() => setActiveId(panel.id)}
-                className="flex min-h-[58px] w-full items-center justify-between gap-4 px-4 py-3 text-left"
+                className="flex min-h-[56px] w-full items-center justify-between gap-3 px-3.5 py-3 text-left transition-colors active:bg-[var(--bg-paper)]"
               >
-                <span className="flex items-center gap-3">
+                <span className="flex min-w-0 items-center gap-3">
                   <span
                     className={`tabular-nums inline-flex h-8 w-8 shrink-0 items-center justify-center font-[family-name:var(--font-display)] text-xs font-bold ${
                       isActive
@@ -221,7 +281,7 @@ export function SteelShowcaseSection() {
                   >
                     {panel.code}
                   </span>
-                  <span className="font-[family-name:var(--font-display)] text-base font-bold text-[var(--ink-primary)]">
+                  <span className="truncate font-[family-name:var(--font-display)] text-[0.98rem] font-bold text-[var(--ink-primary)]">
                     {panel.title}
                   </span>
                 </span>
@@ -235,7 +295,7 @@ export function SteelShowcaseSection() {
               {isActive && (
                 <div
                   id={`steel-mobile-body-${panel.id}`}
-                  className="border-t border-[var(--border-hairline)] p-4"
+                  className="border-t border-[var(--border-hairline)] p-3.5"
                 >
                   <img
                     src={panel.image}
@@ -243,12 +303,12 @@ export function SteelShowcaseSection() {
                     width={1344}
                     height={756}
                     loading="lazy"
-                    className="aspect-[16/9] h-auto w-full object-cover"
+                    className="aspect-[16/10] h-auto w-full object-cover"
                   />
                   <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {panel.subtitle}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {panel.specs.map((spec) => (
                       <span
                         key={spec.label}
@@ -260,13 +320,14 @@ export function SteelShowcaseSection() {
                   </div>
                   <Link
                     href={`/daftar-harga?kategori=${encodeURIComponent(panel.priceGroup)}`}
-                    className="mt-4 inline-flex min-h-[46px] items-stretch text-sm font-semibold"
+                    className="mt-4 inline-flex min-h-[46px] w-full items-stretch text-sm font-semibold active:scale-[0.98]"
                   >
-                    <span className="chamfer-btn inline-flex items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
-                      <span className="inline-flex items-center px-4">
+                    <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
+                      <span className="flex flex-1 items-center px-4">
                         Lihat harga {panel.shortLabel}
                       </span>
-                      <span className="inline-flex items-center justify-center bg-[var(--accent)] px-3 text-[var(--accent-ink)]">
+                      <span aria-hidden="true" className="diag-hatch-dark w-3 shrink-0" />
+                      <span className="inline-flex w-11 shrink-0 items-center justify-center bg-[var(--accent)] text-[var(--accent-ink)]">
                         <ArrowRightIcon className="h-4 w-4" />
                       </span>
                     </span>

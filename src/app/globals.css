@@ -45,10 +45,11 @@
   --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
 
-  /* Full-width Edge-to-Edge Layout (NO max-w-7xl cap) */
-  --nav-height: 64px;
-  --shell-pad: clamp(16px, 2.6vw, 44px);
-  --section-gap: clamp(3.75rem, 8vh, 6.5rem);
+  /* Full-width Edge-to-Edge Layout (NO max-w-7xl cap) with Mobile-First Scale */
+  --nav-height: 56px;
+  --bottom-nav-height: 60px;
+  --shell-pad: clamp(14px, 3vw, 44px);
+  --section-gap: clamp(2.25rem, 5.5vw, 5.75rem);
 
   /* Sharp Architectural Radii (Video 2 & Video 4 DNA: zero SaaS pill bloat) */
   --radius-card: 2px;
@@ -140,12 +141,53 @@
     box-shadow: inset 0 0 0 1px var(--accent);
   }
 
-  /* Prevent iOS Safari input auto-zoom (R-03) */
+  /* Prevent iOS Safari input auto-zoom & mobile keyboard occlusion (R-03) */
   input,
   select,
   textarea {
     font-size: 1rem;
+    scroll-margin-bottom: 120px;
   }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(
+      var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 16px
+    );
+  }
+}
+
+/* Horizontal scrollable chip/tab strips on narrow viewports with subtle right edge cue */
+.mobile-scroll-strip {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Visible right-edge scroll cue for tables on narrow/tablet screens */
+.table-scroll-cue {
+  position: relative;
+}
+
+.table-scroll-cue::after {
+  content: "";
+  pointer-events: none;
+  position: sticky;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: none;
 }
 
 .skip-link {

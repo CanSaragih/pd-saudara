@@ -324,9 +324,9 @@ export function HeroPortalSection() {
           })}
         </div>
 
-        {/* Mobile (< md): Clean single hero image + pause + 5 tap buttons */}
+        {/* Mobile (< md): Clean photo aspect ratio + caption strip below (never obscuring image) + named touch tabs */}
         <div className="md:hidden">
-          <div className="relative h-[300px] w-full overflow-hidden bg-[var(--band-dark-bg)]">
+          <div className="relative aspect-[16/10] min-h-[210px] max-h-[300px] w-full overflow-hidden bg-[var(--band-dark-bg)]">
             <img
               src={activeStrip.image}
               alt={activeStrip.imageAlt}
@@ -351,7 +351,7 @@ export function HeroPortalSection() {
                       : "Jeda pergantian foto otomatis"
                   }
                   onClick={() => setAutoPaused((prev) => !prev)}
-                  className="inline-flex h-11 items-center gap-1.5 bg-[#0d1d17]/90 px-3 text-xs font-semibold text-[#f4f7f5]"
+                  className="inline-flex h-11 items-center gap-1.5 bg-[#0d1d17]/90 px-3 text-xs font-semibold text-[#f4f7f5] active:bg-[#0d1d17]"
                 >
                   {autoPaused ? (
                     <>
@@ -368,36 +368,42 @@ export function HeroPortalSection() {
               )}
             </div>
 
-            <div className="absolute bottom-0 left-0 right-6 flex items-stretch bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-              <div className="relative flex-1 px-3.5 py-2.5">
-                <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink-primary)]">
-                  {activeStrip.title}
-                </p>
-                <p className="text-xs text-[var(--ink-secondary)]">
-                  {activeStrip.caption}
-                </p>
-                {!reducedMotion && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--border-hairline)]"
-                  >
-                    <div
-                      key={activeStrip.id}
-                      className={`hero-strip-progress h-full w-full bg-[var(--accent)] ${
-                        isAutoStopped ? "hero-strip-progress-paused" : ""
-                      }`}
-                    />
-                  </div>
-                )}
-              </div>
-              <span aria-hidden="true" className="hazard-stripe w-2 shrink-0" />
-            </div>
+            <span className="tabular-nums absolute right-0 top-0 bg-[#0d1d17]/88 px-2.5 py-1.5 text-[0.7rem] font-bold text-[#f4f7f5]">
+              {activeStrip.code} / 0{HERO_STRIPS.length}
+            </span>
           </div>
 
+          {/* Caption bar placed cleanly below image so mobile photography breathes */}
+          <div className="flex items-stretch border-x border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]">
+            <div className="relative min-w-0 flex-1 px-3.5 py-2.5">
+              <p className="font-[family-name:var(--font-display)] text-sm font-bold leading-snug text-[var(--ink-primary)]">
+                {activeStrip.title}
+              </p>
+              <p className="mt-0.5 text-xs leading-snug text-[var(--ink-secondary)]">
+                {activeStrip.caption}
+              </p>
+              {!reducedMotion && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--border-hairline)]"
+                >
+                  <div
+                    key={activeStrip.id}
+                    className={`hero-strip-progress h-full w-full bg-[var(--accent)] ${
+                      isAutoStopped ? "hero-strip-progress-paused" : ""
+                    }`}
+                  />
+                </div>
+              )}
+            </div>
+            <span aria-hidden="true" className="hazard-stripe w-2 shrink-0" />
+          </div>
+
+          {/* Scrollable named touch tabs with visible next-tab peek */}
           <div
             role="tablist"
             aria-label="Pilih foto lini baja"
-            className="mt-1.5 grid grid-cols-5 gap-1"
+            className="mobile-scroll-strip mt-2 flex gap-1.5 overflow-x-auto pb-0.5"
           >
             {HERO_STRIPS.map((strip, idx) => {
               const selected = idx === activeIndex;
@@ -408,14 +414,21 @@ export function HeroPortalSection() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIndex(idx)}
-                  className="tabular-nums flex min-h-[44px] flex-col items-center justify-center border text-xs font-bold transition-colors"
+                  className="tabular-nums inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap border px-3 text-xs font-bold transition-colors active:scale-[0.97]"
                   style={{
                     backgroundColor: selected ? "var(--pill-bg)" : "var(--bg-paper)",
                     color: selected ? "var(--pill-ink)" : "var(--ink-primary)",
                     borderColor: selected ? "var(--pill-bg)" : "var(--border-hairline)",
                   }}
                 >
-                  <span>{strip.code}</span>
+                  <span
+                    className={
+                      selected ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
+                    }
+                  >
+                    {strip.code}
+                  </span>
+                  <span>{strip.shortLabel}</span>
                 </button>
               );
             })}
@@ -424,10 +437,10 @@ export function HeroPortalSection() {
       </div>
 
       {/* BOTTOM: Pure Crisp White Two-Column Editorial Split */}
-      <div className="site-shell py-8 sm:py-10 lg:py-12">
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="site-shell py-6 sm:py-9 lg:py-12">
+        <div className="grid grid-cols-1 items-end gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.35rem,4.4vw,4.15rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-[var(--ink-primary)]">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.9rem,6.4vw,4.15rem)] font-extrabold leading-[1] tracking-[-0.045em] text-[var(--ink-primary)]">
               <span className="line-mask">
                 <span data-hero-line="" className="block">
                   Besi pas ukurannya,
@@ -441,12 +454,14 @@ export function HeroPortalSection() {
               </span>
             </h1>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-              <p className="max-w-[38ch] text-[0.94rem] leading-relaxed text-[var(--ink-secondary)]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 sm:mt-5">
+              <p className="max-w-[40ch] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[0.95rem]">
                 Toko besi dan baja di Sukajadi, Bandung. Cek ukuran, tanya stok
                 hari ini, armada antar sampai lokasi.
               </p>
-              <HeroSteelSketchSvg />
+              <div className="hidden sm:block">
+                <HeroSteelSketchSvg />
+              </div>
             </div>
           </div>
 
@@ -485,29 +500,31 @@ export function HeroPortalSection() {
               className="group mt-3 inline-flex min-h-[52px] w-full items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.99]"
             >
               <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
-                <span className="flex flex-1 items-center justify-between px-4 sm:px-5">
-                  <span>Buka daftar harga ({TOTAL_PRICELIST_ITEMS} produk baja)</span>
-                  <span className="tabular-nums hidden text-xs opacity-75 sm:inline">
+                <span className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3.5 sm:px-5">
+                  <span className="truncate">
+                    Buka daftar harga ({TOTAL_PRICELIST_ITEMS} produk)
+                  </span>
+                  <span className="tabular-nums hidden shrink-0 text-xs opacity-75 sm:inline">
                     {PRICELIST_TABLES.length} tabel
                   </span>
                 </span>
-                <span aria-hidden="true" className="diag-hatch-dark w-4 shrink-0" />
+                <span aria-hidden="true" className="diag-hatch-dark w-3.5 shrink-0 sm:w-4" />
                 <span className="inline-flex w-12 shrink-0 items-center justify-center bg-[var(--accent)] text-[var(--accent-ink)]">
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" />
                 </span>
               </span>
             </Link>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
-              <span className="inline-flex items-center gap-1.5">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--ink-secondary)]">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
                 <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
-                <span>{STORE_INFO.shortAddress}</span>
+                <span className="break-words">{STORE_INFO.shortAddress}</span>
               </span>
               <a
                 href={STORE_INFO.mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-[var(--ink-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 font-semibold text-[var(--ink-primary)] underline underline-offset-4 hover:text-[var(--accent)] active:opacity-75"
               >
                 <span>Buka di Google Maps</span>
                 <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0" />

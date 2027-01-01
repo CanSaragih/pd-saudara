@@ -182,10 +182,10 @@ export function SteelYardMosaicSection() {
         aria-labelledby="heading-gudang-baja"
         className="site-shell scroll-mt-[84px] py-[var(--section-gap)]"
       >
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+        <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:mb-8 md:mb-10 md:flex-row md:items-end md:gap-4">
           <h2
             id="heading-gudang-baja"
-            className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
           >
             <span className="line-mask">
               <span data-yard-line="" className="block">
@@ -204,11 +204,11 @@ export function SteelYardMosaicSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-12">
           <div data-yard-col-left="" className="will-change-transform lg:col-span-7">
             <Link
               href={`/daftar-harga?kategori=${encodeURIComponent(mainCorner.priceGroup)}`}
-              className="group relative block h-full min-h-[340px] overflow-hidden bg-[#0d1d17] lg:min-h-[520px]"
+              className="group relative block h-full min-h-[240px] overflow-hidden bg-[#0d1d17] active:opacity-90 sm:min-h-[320px] lg:min-h-[520px]"
             >
               <img
                 data-yard-img=""
@@ -221,30 +221,30 @@ export function SteelYardMosaicSection() {
               />
               <div
                 data-yard-caption=""
-                className="absolute bottom-0 left-0 flex max-w-[88%] items-stretch bg-[var(--bg-canvas)]"
+                className="absolute bottom-0 left-0 flex max-w-[92%] items-stretch bg-[var(--bg-canvas)] sm:max-w-[88%]"
               >
-                <div className="px-4 py-3.5 sm:px-5">
-                  <p className="font-[family-name:var(--font-display)] text-base font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent)]">
+                <div className="min-w-0 px-3.5 py-2.5 sm:px-5 sm:py-3.5">
+                  <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent)] sm:text-base">
                     {mainCorner.title}
                   </p>
                   <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
                     {mainCorner.caption}
                   </p>
                 </div>
-                <span aria-hidden="true" className="diag-hatch-fine w-8 shrink-0" />
+                <span aria-hidden="true" className="diag-hatch-fine w-6 shrink-0 sm:w-8" />
               </div>
             </Link>
           </div>
 
           <div
             data-yard-col-right=""
-            className="grid grid-cols-1 gap-4 will-change-transform lg:col-span-5"
+            className="grid grid-cols-1 gap-3.5 will-change-transform sm:grid-cols-2 sm:gap-4 lg:col-span-5 lg:grid-cols-1"
           >
             {[corner2, corner3].map((corner) => (
               <Link
                 key={corner.id}
                 href={`/daftar-harga?kategori=${encodeURIComponent(corner.priceGroup)}`}
-                className="group relative block min-h-[240px] overflow-hidden bg-[#0d1d17]"
+                className="group relative block min-h-[210px] overflow-hidden bg-[#0d1d17] active:opacity-90 sm:min-h-[235px]"
               >
                 <img
                   data-yard-img=""
@@ -257,9 +257,9 @@ export function SteelYardMosaicSection() {
                 />
                 <div
                   data-yard-caption=""
-                  className="absolute bottom-0 left-0 flex max-w-[88%] items-stretch bg-[var(--bg-canvas)]"
+                  className="absolute bottom-0 left-0 flex max-w-[92%] items-stretch bg-[var(--bg-canvas)] sm:max-w-[88%]"
                 >
-                  <div className="px-4 py-3">
+                  <div className="min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3">
                     <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent)] sm:text-base">
                       {corner.title}
                     </p>
@@ -267,19 +267,19 @@ export function SteelYardMosaicSection() {
                       {corner.caption}
                     </p>
                   </div>
-                  <span aria-hidden="true" className="diag-hatch-fine w-7 shrink-0" />
+                  <span aria-hidden="true" className="diag-hatch-fine w-5 shrink-0 sm:w-7" />
                 </div>
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-8">
+        <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:mt-4 sm:grid-cols-2 sm:gap-4 lg:mt-8">
           {[corner4, corner5].map((corner) => (
             <Link
               key={corner.id}
               href={`/daftar-harga?kategori=${encodeURIComponent(corner.priceGroup)}`}
-              className="group relative block min-h-[250px] overflow-hidden bg-[#0d1d17] sm:min-h-[290px]"
+              className="group relative block min-h-[210px] overflow-hidden bg-[#0d1d17] active:opacity-90 sm:min-h-[260px] lg:min-h-[290px]"
             >
               <img
                 data-yard-img=""
@@ -292,9 +292,9 @@ export function SteelYardMosaicSection() {
               />
               <div
                 data-yard-caption=""
-                className="absolute bottom-0 left-0 flex max-w-[88%] items-stretch bg-[var(--bg-canvas)]"
+                className="absolute bottom-0 left-0 flex max-w-[92%] items-stretch bg-[var(--bg-canvas)] sm:max-w-[88%]"
               >
-                <div className="px-4 py-3">
+                <div className="min-w-0 px-3.5 py-2.5 sm:px-4 sm:py-3">
                   <p className="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent)] sm:text-base">
                     {corner.title}
                   </p>
@@ -302,7 +302,7 @@ export function SteelYardMosaicSection() {
                     {corner.caption}
                   </p>
                 </div>
-                <span aria-hidden="true" className="diag-hatch-fine w-7 shrink-0" />
+                <span aria-hidden="true" className="diag-hatch-fine w-5 shrink-0 sm:w-7" />
               </div>
             </Link>
           ))}
@@ -317,10 +317,10 @@ export function SteelYardMosaicSection() {
         className="blueprint-grid scroll-mt-[84px] border-y border-[var(--border-hairline)] py-[var(--section-gap)]"
       >
         <div className="site-shell">
-          <div className="mb-8 flex flex-col items-start justify-between gap-4 md:mb-10 md:flex-row md:items-end">
+          <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:mb-8 md:mb-10 md:flex-row md:items-end md:gap-4">
             <h2
               id="heading-aturan-kirim"
-              className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+              className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
             >
               <span className="line-mask">
                 <span data-rule-line="" className="block">
@@ -335,24 +335,27 @@ export function SteelYardMosaicSection() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Rule 1: Clean photo-above + card-below on phone (< sm), editorial overlay on sm+ */}
             <article
               data-rule-card=""
-              className="relative min-h-[340px] overflow-hidden border border-[var(--border-hairline)] bg-[#0d1d17] lg:col-span-7 lg:min-h-[470px]"
+              className="relative flex flex-col overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] sm:block sm:min-h-[340px] sm:bg-[#0d1d17] lg:col-span-7 lg:min-h-[470px]"
             >
               {rule1.image && (
-                <img
-                  data-rule-img=""
-                  src={rule1.image}
-                  alt={rule1.imageAlt ?? rule1.title}
-                  width={1344}
-                  height={756}
-                  loading="lazy"
-                  className="h-full w-full object-cover brightness-85 will-change-transform"
-                />
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#0d1d17] sm:aspect-auto sm:h-full">
+                  <img
+                    data-rule-img=""
+                    src={rule1.image}
+                    alt={rule1.imageAlt ?? rule1.title}
+                    width={1344}
+                    height={756}
+                    loading="lazy"
+                    className="h-full w-full object-cover brightness-90 will-change-transform sm:brightness-85"
+                  />
+                </div>
               )}
-              <div className="absolute bottom-0 left-0 flex max-w-[92%] items-stretch bg-[var(--bg-surface)]">
-                <div className="flex items-center gap-4 px-5 py-4">
-                  <div>
+              <div className="flex items-stretch bg-[var(--bg-surface)] sm:absolute sm:bottom-0 sm:left-0 sm:max-w-[92%]">
+                <div className="flex min-w-0 flex-1 items-center gap-3.5 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
+                  <div className="min-w-0">
                     <h3 className="font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--ink-primary)] sm:text-lg">
                       {rule1.title}
                     </h3>
@@ -362,34 +365,36 @@ export function SteelYardMosaicSection() {
                   </div>
                   <SteelSketchIcon
                     kind={rule1.icon}
-                    className="hidden h-10 w-10 shrink-0 text-[var(--ink-primary)] sm:block"
+                    className="h-9 w-9 shrink-0 text-[var(--ink-primary)] sm:h-10 sm:w-10"
                   />
                 </div>
-                <span aria-hidden="true" className="hazard-stripe w-2.5 shrink-0" />
+                <span aria-hidden="true" className="hazard-stripe w-2 shrink-0 sm:w-2.5" />
               </div>
             </article>
 
-            <div className="flex flex-col gap-4 lg:col-span-5">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-5 lg:flex lg:flex-col">
               {[rule2, rule3].map((rule) => (
                 <article
                   key={rule.id}
                   data-rule-card=""
-                  className="relative min-h-[190px] flex-1 overflow-hidden border border-[var(--border-hairline)] bg-[#0d1d17]"
+                  className="relative flex flex-col overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] sm:block sm:min-h-[200px] sm:flex-1 sm:bg-[#0d1d17]"
                 >
                   {rule.image && (
-                    <img
-                      data-rule-img=""
-                      src={rule.image}
-                      alt={rule.imageAlt ?? rule.title}
-                      width={1344}
-                      height={756}
-                      loading="lazy"
-                      className="h-full w-full object-cover brightness-80 will-change-transform"
-                    />
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[#0d1d17] sm:aspect-auto sm:h-full">
+                      <img
+                        data-rule-img=""
+                        src={rule.image}
+                        alt={rule.imageAlt ?? rule.title}
+                        width={1344}
+                        height={756}
+                        loading="lazy"
+                        className="h-full w-full object-cover brightness-90 will-change-transform sm:brightness-80"
+                      />
+                    </div>
                   )}
-                  <div className="absolute bottom-0 left-0 flex max-w-[92%] items-stretch bg-[var(--bg-surface)]">
-                    <div className="flex items-center gap-3.5 px-4 py-3.5">
-                      <div>
+                  <div className="flex items-stretch bg-[var(--bg-surface)] sm:absolute sm:bottom-0 sm:left-0 sm:max-w-[92%]">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3.5">
+                      <div className="min-w-0">
                         <h3 className="font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--ink-primary)] sm:text-base">
                           {rule.title}
                         </h3>
@@ -399,7 +404,7 @@ export function SteelYardMosaicSection() {
                       </div>
                       <SteelSketchIcon
                         kind={rule.icon}
-                        className="hidden h-9 w-9 shrink-0 text-[var(--ink-primary)] sm:block"
+                        className="h-8 w-8 shrink-0 text-[var(--ink-primary)] sm:h-9 sm:w-9"
                       />
                     </div>
                     <span aria-hidden="true" className="hazard-stripe w-2 shrink-0" />
@@ -409,9 +414,9 @@ export function SteelYardMosaicSection() {
 
               <article
                 data-rule-card=""
-                className="flex items-center justify-between gap-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-4"
+                className="flex items-center justify-between gap-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4 sm:px-5 md:col-span-2 lg:col-span-1"
               >
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--ink-primary)]">
                     {rule4.title}
                   </h3>
@@ -421,7 +426,7 @@ export function SteelYardMosaicSection() {
                 </div>
                 <SteelSketchIcon
                   kind={rule4.icon}
-                  className="h-10 w-10 shrink-0 text-[var(--ink-primary)]"
+                  className="h-9 w-9 shrink-0 text-[var(--ink-primary)] sm:h-10 sm:w-10"
                 />
               </article>
             </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -20,6 +20,12 @@ export const metadata: Metadata = {
   title: "PD Saudara | Toko Besi & Baja Konstruksi Bandung",
   description:
     "Toko besi dan baja di Sukajadi, Bandung. Menyediakan besi beton polos dan ulir SNI, baja profil WF, H-Beam, UNP, CNP, hollow, pipa besi, plat, wiremesh, bondek, dan baja ringan.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const themeInitScript = `

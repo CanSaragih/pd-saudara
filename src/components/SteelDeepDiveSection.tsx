@@ -205,10 +205,10 @@ export function SteelDeepDiveSection() {
       className="blueprint-grid scroll-mt-[84px] border-b border-[var(--border-hairline)] py-[var(--section-gap)]"
     >
       <div className="site-shell">
-        <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+        <div className="mb-7 flex flex-col items-start justify-between gap-3 sm:mb-10 md:flex-row md:items-end md:gap-4">
           <h2
             id="heading-profil-utama"
-            className="font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
+            className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,4.6vw,3.35rem)] font-extrabold tracking-[-0.04em] text-[var(--ink-primary)]"
           >
             <span className="line-mask">
               <span data-profil-line="" className="block">
@@ -227,7 +227,7 @@ export function SteelDeepDiveSection() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6 sm:gap-8">
           {STEEL_DEEP_DIVES.map((item) => {
             const showCrossSection = Boolean(blueprintMode[item.id]);
             return (
@@ -238,26 +238,28 @@ export function SteelDeepDiveSection() {
               >
                 <CornerBrackets />
 
-                <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                <div className="flex flex-col justify-between p-4 sm:p-7 lg:col-span-5 lg:p-8">
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-[-0.035em] text-[var(--ink-primary)] sm:text-3xl">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-[family-name:var(--font-display)] text-[1.4rem] font-extrabold tracking-[-0.035em] text-[var(--ink-primary)] sm:text-3xl">
                           {item.title}
                         </h3>
                         <p className="mt-2 max-w-[36ch] text-sm leading-relaxed text-[var(--ink-secondary)]">
                           {item.summary}
                         </p>
                       </div>
-                      <IsometricSteelSketch type={item.diagramType} />
+                      <div className="hidden sm:block">
+                        <IsometricSteelSketch type={item.diagramType} />
+                      </div>
                     </div>
 
-                    <dl className="mt-6 grid grid-cols-2 border-l border-t border-[var(--border-hairline)]">
+                    <dl className="mt-5 grid grid-cols-2 border-l border-t border-[var(--border-hairline)] sm:mt-6">
                       {item.specs.map((spec) => (
                         <div
                           key={spec.label}
                           data-dive-spec=""
-                          className={`border-b border-r border-[var(--border-hairline)] p-4 ${
+                          className={`min-w-0 border-b border-r border-[var(--border-hairline)] p-3 sm:p-4 ${
                             spec.featured
                               ? "bg-[#0d1d17] text-[#f4f7f5]"
                               : "bg-[var(--bg-surface)] text-[var(--ink-primary)]"
@@ -270,7 +272,7 @@ export function SteelDeepDiveSection() {
                           >
                             {spec.label}
                           </dt>
-                          <dd className="tabular-nums mt-1 font-[family-name:var(--font-display)] text-lg font-extrabold tracking-[-0.03em] sm:text-xl">
+                          <dd className="tabular-nums mt-1 break-words font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.03em] sm:text-xl">
                             {spec.value}
                           </dd>
                           <p
@@ -284,22 +286,22 @@ export function SteelDeepDiveSection() {
                       ))}
                     </dl>
 
-                    <p className="mt-5 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                    <p className="mt-4 text-xs leading-relaxed text-[var(--ink-secondary)] sm:mt-5 sm:text-sm">
                       {item.closingNote}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <Link
                       href={`/daftar-harga?kategori=${encodeURIComponent(item.priceGroup)}`}
-                      className="group inline-flex min-h-[46px] items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98]"
+                      className="group inline-flex min-h-[46px] w-full items-stretch text-sm font-semibold transition-opacity hover:opacity-92 active:scale-[0.98] sm:w-auto"
                     >
-                      <span className="chamfer-btn inline-flex items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)]">
-                        <span className="inline-flex items-center px-4">
+                      <span className="chamfer-btn flex w-full items-stretch overflow-hidden bg-[var(--pill-bg)] text-[var(--pill-ink)] sm:w-auto">
+                        <span className="flex flex-1 items-center px-4 sm:flex-none">
                           Cek harga {item.title}
                         </span>
-                        <span aria-hidden="true" className="diag-hatch-dark w-3" />
-                        <span className="inline-flex items-center justify-center bg-[var(--accent)] px-3 text-[var(--accent-ink)]">
+                        <span aria-hidden="true" className="diag-hatch-dark w-3 shrink-0" />
+                        <span className="inline-flex w-11 shrink-0 items-center justify-center bg-[var(--accent)] px-3 text-[var(--accent-ink)] sm:w-auto">
                           <ArrowRightIcon className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5" />
                         </span>
                       </span>
@@ -314,28 +316,28 @@ export function SteelDeepDiveSection() {
                           [item.id]: !prev[item.id],
                         }))
                       }
-                      className="inline-flex min-h-[46px] items-stretch border border-[var(--border-control)] bg-[var(--bg-surface)] text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)]"
+                      className="inline-flex min-h-[46px] w-full items-stretch border border-[var(--border-control)] bg-[var(--bg-surface)] text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-surface-alt)] active:scale-[0.98] sm:w-auto"
                     >
-                      <span className="inline-flex items-center px-4">
+                      <span className="flex flex-1 items-center justify-center px-4 sm:flex-none">
                         {showCrossSection ? "Lihat foto gudang" : "Lihat potongan dimensi"}
                       </span>
-                      <span aria-hidden="true" className="diag-hatch-fine w-4 border-l border-[var(--border-hairline)]" />
+                      <span aria-hidden="true" className="diag-hatch-fine w-4 shrink-0 border-l border-[var(--border-hairline)]" />
                     </button>
                   </div>
                 </div>
 
                 <div
                   data-dive-media=""
-                  className="relative min-h-[300px] overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--band-dark-bg)] will-change-[clip-path] lg:col-span-7 lg:min-h-[440px] lg:border-l lg:border-t-0"
+                  className="relative aspect-[16/10] overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--band-dark-bg)] will-change-[clip-path] sm:aspect-[16/9] lg:col-span-7 lg:aspect-auto lg:min-h-[440px] lg:border-l lg:border-t-0"
                 >
-                  <div className="absolute left-0 top-0 z-20 flex items-stretch text-xs font-semibold">
-                    <span className="bg-[#0d1d17] px-3.5 py-2 text-[#f4f7f5]">
+                  <div className="absolute left-0 top-0 z-20 flex max-w-full flex-wrap items-stretch text-xs font-semibold">
+                    <span className="bg-[#0d1d17] px-3 py-1.5 text-[#f4f7f5] sm:px-3.5 sm:py-2">
                       {item.badge}
                     </span>
-                    <span className="bg-[var(--bg-surface)] px-3.5 py-2 text-[var(--ink-primary)]">
+                    <span className="bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--ink-primary)] sm:px-3.5 sm:py-2">
                       {item.tagNote}
                     </span>
-                    <span aria-hidden="true" className="diag-hatch-fine w-5 bg-[var(--bg-surface)]" />
+                    <span aria-hidden="true" className="diag-hatch-fine hidden w-5 bg-[var(--bg-surface)] sm:block" />
                   </div>
 
                   {!showCrossSection ? (

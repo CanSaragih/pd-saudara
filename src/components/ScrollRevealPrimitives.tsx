@@ -96,7 +96,7 @@ export function SteelPanoramaStrip({
       }`}
     >
       <div
-        className="w-full min-w-[1040px]"
+        className="w-full min-w-[740px] sm:min-w-[1040px]"
         style={{
           color: isDark ? "var(--band-dark-secondary)" : "var(--ink-primary)",
         }}
